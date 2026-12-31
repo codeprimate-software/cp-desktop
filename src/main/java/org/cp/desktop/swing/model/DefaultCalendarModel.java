@@ -192,7 +192,7 @@ public class DefaultCalendarModel extends DefaultDateModel implements CalendarMo
    */
   public int getNumberOfDaysInMonth(int month, int year) {
 
-    int numberOfDaysInMonth = DateTimeUtils.NUMBER_OF_DAYS_IN_MONTH[month];
+    int numberOfDaysInMonth = DateTimeUtils.DAYS_IN_MONTH[month];
 
     numberOfDaysInMonth = isFebruary(month) && Year.of(year).isLeap() ? numberOfDaysInMonth + 1 : numberOfDaysInMonth;
 

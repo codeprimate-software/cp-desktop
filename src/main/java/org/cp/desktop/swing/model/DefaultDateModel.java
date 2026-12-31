@@ -120,7 +120,7 @@ public class DefaultDateModel extends AbstractBean<Integer, User<Integer>, Strin
 
     int monthIndex = month - 1;
     int numberOfDaysInMonthAdjustment = isFebruary(month) && isLeapYear(year) ? 1 : 0;
-    int numberOfDaysInMonth = DateTimeUtils.NUMBER_OF_DAYS_IN_MONTH[monthIndex] + numberOfDaysInMonthAdjustment;
+    int numberOfDaysInMonth = DateTimeUtils.DAYS_IN_MONTH[monthIndex] + numberOfDaysInMonthAdjustment;
 
     return day >= 1 && day <= numberOfDaysInMonth;
   }
@@ -261,7 +261,7 @@ public class DefaultDateModel extends AbstractBean<Integer, User<Integer>, Strin
 
       int currentMonth = calendar.get(Calendar.MONTH);
       int currentYear = calendar.get(Calendar.YEAR);
-      int numberOfDaysInMonth = DateTimeUtils.NUMBER_OF_DAYS_IN_MONTH[currentMonth]
+      int numberOfDaysInMonth = DateTimeUtils.DAYS_IN_MONTH[currentMonth]
         + (isFebruary(currentMonth) && Year.of(currentYear).isLeap() ? 1 : 0);
 
       calendar.set(Calendar.DAY_OF_MONTH, numberOfDaysInMonth);
@@ -296,7 +296,7 @@ public class DefaultDateModel extends AbstractBean<Integer, User<Integer>, Strin
       int numberOfDaysInMonthAdjustment = isFebruary(month.getPreviousMonth().getCalendarMonth())
         && Year.of(calendar.get(Calendar.YEAR)).isLeap() ? 1 : 0;
 
-      int numberOfDaysInMonth = DateTimeUtils.NUMBER_OF_DAYS_IN_MONTH[month.getPreviousMonth().getCalendarMonth()]
+      int numberOfDaysInMonth = DateTimeUtils.DAYS_IN_MONTH[month.getPreviousMonth().getCalendarMonth()]
         + numberOfDaysInMonthAdjustment;
 
       calendar.set(Calendar.DAY_OF_MONTH, Math.min(getCurrentDay(), numberOfDaysInMonth));
@@ -343,7 +343,7 @@ public class DefaultDateModel extends AbstractBean<Integer, User<Integer>, Strin
     int currentMonth = calendar.get(Calendar.MONTH);
     int currentYear = calendar.get(Calendar.YEAR);
     int numberOfDaysInMonthAdjustment = isFebruary(currentMonth) && Year.of(currentYear).isLeap() ? 1 : 0;
-    int numberOfDaysInMonth = DateTimeUtils.NUMBER_OF_DAYS_IN_MONTH[currentMonth] + numberOfDaysInMonthAdjustment;
+    int numberOfDaysInMonth = DateTimeUtils.DAYS_IN_MONTH[currentMonth] + numberOfDaysInMonthAdjustment;
 
     calendar.set(Calendar.DAY_OF_MONTH, Math.min(getCurrentDay(), numberOfDaysInMonth));
   }
@@ -367,7 +367,7 @@ public class DefaultDateModel extends AbstractBean<Integer, User<Integer>, Strin
       int currentMonth = calendar.get(Calendar.MONTH);
       int currentYear = calendar.get(Calendar.YEAR);
       int numberOfDaysInMonthAdjustment = isFebruary(currentMonth) && Year.of(currentYear).isLeap() ? 1 : 0;
-      int numberOfDaysInMonth = DateTimeUtils.NUMBER_OF_DAYS_IN_MONTH[currentMonth] + numberOfDaysInMonthAdjustment;
+      int numberOfDaysInMonth = DateTimeUtils.DAYS_IN_MONTH[currentMonth] + numberOfDaysInMonthAdjustment;
 
       if (currentDayOfMonth < numberOfDaysInMonth) {
         calendar.roll(Calendar.DAY_OF_MONTH, true);
@@ -408,7 +408,7 @@ public class DefaultDateModel extends AbstractBean<Integer, User<Integer>, Strin
       int numberOfDaysInMonthAdjustment = isFebruary(month.getNextMonth().getCalendarMonth())
         && Year.of(calendar.get(Calendar.YEAR)).isLeap() ? 1 : 0;
 
-      int numberOfDaysInMonth = DateTimeUtils.NUMBER_OF_DAYS_IN_MONTH[month.getNextMonth().getCalendarMonth()]
+      int numberOfDaysInMonth = DateTimeUtils.DAYS_IN_MONTH[month.getNextMonth().getCalendarMonth()]
         + numberOfDaysInMonthAdjustment;
 
       calendar.set(Calendar.DAY_OF_MONTH, Math.min(getCurrentDay(), numberOfDaysInMonth));
@@ -544,7 +544,7 @@ public class DefaultDateModel extends AbstractBean<Integer, User<Integer>, Strin
     int currentMonth = calendar.get(Calendar.MONTH);
     int currentYear = calendar.get(Calendar.YEAR);
     int numberOfDaysInMonthAdjustment = isFebruary(currentMonth) && Year.of(currentYear).isLeap() ? 1 : 0;
-    int numberOfDaysInMonth = DateTimeUtils.NUMBER_OF_DAYS_IN_MONTH[currentMonth] + numberOfDaysInMonthAdjustment;
+    int numberOfDaysInMonth = DateTimeUtils.DAYS_IN_MONTH[currentMonth] + numberOfDaysInMonthAdjustment;
     int newValue = currentDay * 10 + day;
 
     day = day == 0 ? 1 : day;

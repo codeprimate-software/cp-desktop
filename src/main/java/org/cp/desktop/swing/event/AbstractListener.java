@@ -36,7 +36,6 @@ public abstract class AbstractListener implements EventListener {
    * Creates an instance of the AbstractListener class.
    */
   public AbstractListener() {
-
     this.bean = null;
     this.beanInfo = null;
     this.propertyName = null;
@@ -81,7 +80,7 @@ public abstract class AbstractListener implements EventListener {
     Assert.hasText(propertyName, "Property name cannot be null or empty");
 
     this.bean = annotatedBean;
-    this.beanInfo = ObjectUtils.doOperationSafely(args -> Introspector.getBeanInfo(annotatedBean.getClass(), null));
+    this.beanInfo = ObjectUtils.doSafely(args -> Introspector.getBeanInfo(annotatedBean.getClass(), null));
     this.propertyName = propertyName;
   }
 

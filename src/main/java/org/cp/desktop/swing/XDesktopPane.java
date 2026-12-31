@@ -275,7 +275,10 @@ public class XDesktopPane extends JDesktopPane implements Desktop {
 
       XInternalFrame xInternalFrame = (XInternalFrame) jInternalFrame;
 
-      ObjectUtils.doOperationSafely(args -> { xInternalFrame.setClosed(true); return xInternalFrame; });
+      ObjectUtils.doSafely(args -> {
+        xInternalFrame.setClosed(true);
+        return xInternalFrame;
+      });
     }
   }
 
@@ -322,7 +325,10 @@ public class XDesktopPane extends JDesktopPane implements Desktop {
     XInternalFrame selectedFrame = (XInternalFrame) getSelectedFrame();
 
     if (selectedFrame != null) {
-      ObjectUtils.doOperationSafely(args -> { selectedFrame.getNext().setSelected(true); return selectedFrame; });
+      ObjectUtils.doSafely(args -> {
+        selectedFrame.getNext().setSelected(true);
+        return selectedFrame;
+      });
     }
   }
 
@@ -376,7 +382,10 @@ public class XDesktopPane extends JDesktopPane implements Desktop {
     XInternalFrame selectedFrame = (XInternalFrame) getSelectedFrame();
 
     if (selectedFrame != null) {
-      ObjectUtils.doOperationSafely(args -> { selectedFrame.getPrevious().setSelected(true); return selectedFrame; });
+      ObjectUtils.doSafely(args -> {
+        selectedFrame.getPrevious().setSelected(true);
+        return selectedFrame;
+      });
     }
   }
 
